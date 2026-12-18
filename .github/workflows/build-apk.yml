@@ -12,6 +12,9 @@ jobs:
       - name: Descargar código
         uses: actions/checkout@v4
 
+      - name: Descomprimir proyecto
+        run: unzip -o camino_al_sol_android.zip -d proyecto
+
       - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
@@ -27,10 +30,11 @@ jobs:
           gradle-version: '8.7'
 
       - name: Compilar APK Debug
+        working-directory: proyecto
         run: gradle assembleDebug --no-daemon
 
       - name: Subir APK descargable
         uses: actions/upload-artifact@v4
         with:
           name: CaminoAlSol-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: proyecto/app/build/outputs/apk/debug/app-debug.apk
